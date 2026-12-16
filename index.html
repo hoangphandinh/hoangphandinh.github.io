@@ -3621,7 +3621,7 @@ document.getElementById("side-meta").innerHTML =
 // ═══════════════════════════════════════════════════════════════════════
 // Mục tra theo đúng chữ tiêu đề cột đang hiện (cột có chữ nhỏ: "Tên (chữ nhỏ)"). qt = mục trong
 // .specify/memory/quy-tac-so-lieu.md ("3", "4", "5", "5.1"), "can-duyet" = cách tính chưa có trong file quy tắc (viết theo code
-// đang tính, chờ người dùng duyệt), "tt" = cột thuộc tính, không có cách tính. Chỉ mô tả, không đổi cách tính nào.
+// đang tính, chờ người dùng duyệt; hết mục từ 16/12/2026), "tt" = cột thuộc tính, không có cách tính. Chỉ mô tả, không đổi cách tính nào.
 const CT_QT = ["3", "4", "5", "5.1", "can-duyet", "tt"];
 // Ví dụ số cho cột / ô tỷ lệ: tử ÷ mẫu lấy từ đối tượng tổng thô của khối; kq định dạng như ô đang hiện
 const ctVd = (nhanTu, nhanMau, fTu, fMau, fmt = pct) => t => {
@@ -3679,7 +3679,7 @@ const CT_COT = {
   "%On Time": M("Tỷ lệ đơn giao đúng hạn.", "Số đơn có ít nhất 1 dòng giao đúng hạn ÷ tổng số đơn; giao đúng hạn = ngày xuất kho không trễ hơn ngày yêu cầu giao (dòng hủy tính là không đúng hạn)", "%", "4", { vd: VD_ONTIME }),
   "%In Full": M("Tỷ lệ giá trị giao đủ.", "TT giao nhận ÷ TT yêu cầu (đơn giá chưa thuế)", "%", "4", { vd: VD_INFULL }),
   "%OTIF": M("Tỷ lệ giá trị giao vừa đúng hạn vừa đủ.", "TT giao nhận của các dòng giao đúng hạn ÷ TT yêu cầu", "%", "4", { vd: VD_OTIF }),
-  "%Hủy": M("Tỷ lệ giá trị bị hủy.", "TT hủy ÷ TT yêu cầu", "%", "can-duyet", { vd: VD_HUY, db: "Ô trống khi không có hủy." }),
+  "%Hủy": M("Tỷ lệ giá trị bị hủy.", "TT hủy ÷ TT yêu cầu", "%", "4", { vd: VD_HUY, db: "Ô trống khi không có hủy." }),
   "TT yêu cầu": M("Thành tiền khách đặt.", "SL yêu cầu × đơn giá chưa thuế", TT_DON, "4"),
   "TT giao/nhận": M("Thành tiền đã giao / nhận của các dòng hủy theo lý do.", "SL giao nhận × đơn giá chưa thuế", TT_DON, "4"),
   "TT giao nhận": M("Thành tiền đã giao / nhận.", "SL giao nhận × đơn giá chưa thuế", TT_DON, "4"),
@@ -3691,8 +3691,8 @@ const CT_COT = {
   "SL yêu cầu (thùng)": M("Số thùng khách đặt của các dòng hủy theo lý do.", THUNG_CT, "thùng", "3"),
   "SL giao/nhận (thùng)": M("Số thùng đã giao / nhận của các dòng hủy theo lý do.", THUNG_CT, "thùng", "3"),
   "SL hủy (thùng)": M("Số thùng bị hủy (gồm cả dòng hủy được miễn).", THUNG_CT + ", dòng có lý do hủy hoặc Cancelled", "thùng", "3"),
-  "Số đơn có dòng hủy": M("Số đơn có ít nhất một dòng bị hủy với lý do này.", "Đếm số đơn không trùng có dòng hủy", "đơn", "can-duyet"),
-  "Tỷ trọng": M("Phần của lý do trong tổng thành tiền hủy.", "Thành tiền hủy của lý do ÷ tổng thành tiền hủy", "%", "can-duyet",
+  "Số đơn có dòng hủy": M("Số đơn có ít nhất một dòng bị hủy với lý do này.", "Đếm số đơn không trùng có dòng hủy", "đơn", "4"),
+  "Tỷ trọng": M("Phần của lý do trong tổng thành tiền hủy.", "Thành tiền hủy của lý do ÷ tổng thành tiền hủy", "%", "4",
                 { vd: ctVd("Thành tiền hủy của dòng", "Tổng thành tiền hủy", t => t.value, t => t.value) }),
   "Thùng yêu cầu": M("Số thùng khách đặt.", THUNG_CT + ", cùng phạm vi dòng với cột TT yêu cầu", "thùng", "3"),
   "Thùng giao nhận": M("Số thùng đã giao / nhận.", THUNG_CT + ", cùng phạm vi dòng với cột TT giao nhận", "thùng", "3"),
@@ -3747,7 +3747,7 @@ const CT_COT = {
   "D01…D09": M("Mỗi cột Dnn = số đơn xử lý xong trong nn ngày làm việc của chặng (xử lý trong ngày = D01).",
                "Số ngày làm việc bỏ Chủ nhật, tính cả ngày đầu; chế độ % Số đơn: số đơn của ô ÷ tổng số đơn của dòng; Thành tiền: thành tiền giao nhận", "đơn / % / đồng", "4"),
   "≥ D10": M("Đơn xử lý từ 10 ngày làm việc trở lên.", "Như cột Dnn, gộp mọi đơn ≥ 10 ngày", "đơn / % / đồng", "4"),
-  "Không xác định": M("Đơn không có thời gian tạo đơn trên WMS nên không tính được số ngày của chặng.", "Như cột Dnn", "đơn / % / đồng", "can-duyet"),
+  "Không xác định": M("Đơn không có thời gian tạo đơn trên WMS nên không tính được số ngày của chặng.", "Như cột Dnn", "đơn / % / đồng", "4"),
   "Ngày admin release xuống kho": M("Thời điểm tạo đơn trên WMS (admin release xuống kho).", "", "", "tt"),
   "Thời gian xuất kho": M("Thời điểm xuất kho của đơn.", "", "", "tt"),
   "Số ngày admin xử lý": M("Chặng ngày đơn hàng → tạo đơn trên WMS.", "Số ngày làm việc bỏ Chủ nhật, tính cả ngày đầu (D01 = trong ngày), ≥ D10 gộp", "ngày làm việc", "4"),
@@ -3765,12 +3765,12 @@ const CT_COT = {
                          { db: "Hàng ngoài Kem ăn lạnh để trống." }),
   "Tồn mục tiêu": M("Mức tồn mục tiêu (chỉ Kem ăn lạnh).", "Focas ÷ 26 × số ngày mục tiêu của Group code (Core 18, Normal 17, NPD 16, Delist 0)", "thùng", "5",
                     { db: "Hàng ngoài Kem ăn lạnh để trống." }),
-  "Thiếu": M("Phần tồn còn thiếu so với mục tiêu.", "Tồn mục tiêu − tồn kho, chỉ phần dương", "thùng", "can-duyet"),
-  "Thừa": M("Phần tồn vượt mục tiêu.", "Tồn kho − tồn mục tiêu, chỉ phần dương", "thùng", "can-duyet"),
-  "DOS (ngày)": M("Số ngày bán được với tồn hiện tại.", "Tồn kho ÷ (Focas ÷ số ngày làm việc trong tháng, bỏ Chủ nhật)", "ngày", "can-duyet",
+  "Thiếu": M("Phần tồn còn thiếu so với mục tiêu.", "Tồn mục tiêu − tồn kho, chỉ phần dương", "thùng", "5"),
+  "Thừa": M("Phần tồn vượt mục tiêu.", "Tồn kho − tồn mục tiêu, chỉ phần dương", "thùng", "5"),
+  "DOS (ngày)": M("Số ngày bán được với tồn hiện tại.", "Tồn kho ÷ (Focas ÷ số ngày làm việc trong tháng, bỏ Chủ nhật)", "ngày", "5",
                   { db: "Focas = 0: ghi 0." }),
-  "SL bán tháng hiện tại": M("Số thùng xuất từ đầu tháng đến ngày báo cáo.", "", "thùng", "can-duyet"),
-  "SL xuất từ đầu tháng": M("Số thùng xuất từ đầu tháng đến ngày báo cáo.", "", "thùng", "can-duyet"),
+  "SL bán tháng hiện tại": M("Số thùng xuất từ đầu tháng đến ngày báo cáo.", "Σ số thùng thực tế OM_03 theo Ngày giao hàng thực tế, từ ngày 01 đến Ngày báo cáo; mọi loại đơn, trả hàng tự trừ (cùng cách tính Focas)", "thùng", "5"),
+  "SL xuất từ đầu tháng": M("Số thùng xuất từ đầu tháng đến ngày báo cáo.", "Σ số thùng thực tế OM_03 theo Ngày giao hàng thực tế, từ ngày 01 đến Ngày báo cáo; mọi loại đơn, trả hàng tự trừ (cùng cách tính Focas)", "thùng", "5.1"),
   "%Sử dụng kho": M("Mức đầy của kho sub.", "Tồn kho ÷ capacity", "%", "5",
                     { vd: ctVd("Tồn kho", "Capacity", t => t.Ton, t => t.cap, ctPct0) }),
   "Trạng thái năng lực kho": M("Xếp loại mức đầy của kho.", "Dưới 80% Under Cap - còn dư địa; 80–90% Theo dõi; 90–100% Cảnh báo - sắp đầy; trên 100% Over Cap - vượt năng lực", "", "5"),
@@ -3795,9 +3795,9 @@ const CT_COT = {
   "Vòng quay tháng gần nhất": M("Vòng quay của phạm vi đang xem.", "SL xuất tháng gần nhất ÷ tồn BQ cả tháng đó", "lần", "5.1"),
   "Số ngày tồn BQ": M("Số ngày bán hết tồn bình quân theo tốc độ xuất tháng trước.", "Tồn BQ tháng đó ÷ (SL xuất ÷ số ngày làm việc tháng đó, bỏ Chủ nhật)", "ngày", "5.1",
                       { db: "Xuất ≤ 0: \"Không xuất\"." }),
-  "Focas ÷ capacity": M("Dự báo xuất / tháng so với năng lực kho.", "Focas ÷ capacity", "%", "can-duyet",
+  "Focas ÷ capacity": M("Dự báo xuất / tháng so với năng lực kho.", "Focas ÷ capacity", "%", "5.1",
                         { vd: () => null, db: "Dòng Tổng cộng để trống." }),
-  "Xuất T-1 ÷ capacity": M("Xuất tháng trước so với năng lực kho.", "SL xuất tháng gần nhất ÷ capacity", "%", "can-duyet",
+  "Xuất T-1 ÷ capacity": M("Xuất tháng trước so với năng lực kho.", "SL xuất tháng gần nhất ÷ capacity", "%", "5.1",
                            { vd: () => null, db: "Dòng Tổng cộng để trống." }),
   "Phân loại": M("Góc của kho sub trên biểu đồ phân tán.", "%SD BQ tháng ≥ 100% và số ngày tồn > 30 (hoặc không xuất) → Tồn đọng; ≥ 100% và ≤ 30 → Thiếu chỗ; < 100% và > 30 → Hàng chậm; còn lại → Khỏe", "", "5.1",
                  { db: "Tồn BQ = 0: \"Không có tồn\"; chưa có định mức: trống." }),
@@ -3826,7 +3826,7 @@ const CT_KHOI = {
   "t-kho": { loai: "bang", pv: "Gom theo Kho Org xuất hàng; đơn thỏa điều kiện tính OTIF. " + PV_LOC, tong: TONG_KPI, mau: MAU_95 },
   "t-lydo": { loai: "bang", pv: "Dòng hủy trong phạm vi tính OTIF, gom theo lý do hủy. " + PV_LOC,
               tong: "Số đơn ở dòng Tổng cộng là số đơn có dòng hủy (một đơn nhiều lý do chỉ đếm 1 lần) nên có thể nhỏ hơn tổng các dòng.",
-              cot: { "Số đơn": { y: "Số đơn có dòng hủy với lý do này.", qt: "can-duyet" } } },
+              cot: { "Số đơn": { y: "Số đơn có dòng hủy với lý do này.", qt: "4" } } },
   // ── Phân tích hủy đơn ──
   "h-donut": { loai: "bieu-do", pv: "Tỷ trọng thành tiền hủy theo lý do trong phạm vi đang xem. " + PV_LOC,
                chuoi: [{ ten: "Lát tròn", y: "6 lý do có thành tiền hủy lớn nhất có màu riêng; các lý do còn lại gộp \"Lý do khác\" màu xám." },
@@ -3846,7 +3846,7 @@ const CT_KHOI = {
   "k-t-kho": { loai: "bang", pv: "Gom theo kho sub thuộc màn hình; đơn thỏa điều kiện tính OTIF. " + PV_LOC, tong: TONG_KPI, mau: MAU_95 },
   "k-t-lydo": { loai: "bang", pv: "Dòng hủy của các kho sub thuộc màn hình, gom theo lý do hủy. " + PV_LOC,
                 tong: "Số đơn ở dòng Tổng cộng đếm đơn không trùng.",
-                cot: { "Số đơn": { y: "Số đơn có dòng hủy với lý do này.", qt: "can-duyet" } } },
+                cot: { "Số đơn": { y: "Số đơn có dòng hủy với lý do này.", qt: "4" } } },
   "k-t-ngay": { loai: "bang", pv: "Gom theo ngày đơn hàng; chế độ Số thùng đổi 4 cột thành tiền sang số thùng, các tỷ lệ % vẫn tính theo giá trị. " + PV_LOC,
                 tong: TONG_KPI, mau: MAU_95 },
   // ── Tình trạng đơn hàng ──
